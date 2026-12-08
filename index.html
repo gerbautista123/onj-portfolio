@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONJ Marketing — Brand Growth Consultant</title>
+<meta name="description" content="Krystle — brand growth consultant with 17+ years in marketing across social, ecommerce and content strategy. Senior-level strategy for growing brands, without agency prices.">
+<meta name="theme-color" content="#0F241B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='7' y='2' width='10' height='3.5' rx='1' fill='%23C9A84C'/%3E%3Cpath d='M8 6h8v1.2c0 .8 3.5 1.6 3.5 4.3V19a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-7.5C4.5 8.8 8 8 8 7.2Z' fill='%231B3A2D' stroke='%23F0E4C0' stroke-width='1'/%3E%3Ccircle cx='12' cy='15' r='3.5' fill='%23F0E4C0'/%3E%3C/svg%3E">
+<style>
+  :root {
+    /* ── Brand colours (unchanged) ── */
+    --green-deep: #1B3A2D;
+    --green-mid: #2C5444;
+    --green-sage: #8FAF96;
+    --gold: #C9A84C;
+    --gold-light: #F0E4C0;
+    --cream: #FAF7F2;
+    --cream-dark: #F0EBE1;
+    --text-dark: #1A1A18;
+    --text-mid: #4A4A42;
+    --text-light: #75756A;
+    --border: #E4DDD2;
+    --green-night: #0B1D15;
+
+    /* ── Type: one sans family everywhere; serif italic only as headline accent ── */
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+    --font-accent: Georgia, "Times New Roman", serif;
+
+    --fs-body: 17px;   /* paragraphs */
+    --fs-small: 15px;  /* card text */
+    --fs-label: 13px;  /* labels, tags */
+
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --r-xl: 32px;
+    --r-lg: 24px;
+    --max: 1200px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  ::selection { background: var(--gold); color: var(--green-deep); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+
+  /* ══ LIQUID GLASS ══════════════════════════════════════ */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(145deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.04) 45%, rgba(255,255,255,.08) 100%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    backdrop-filter: blur(28px) saturate(170%);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: var(--r-lg);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.35),
+      inset 0 -1px 0 rgba(255,255,255,.06),
+      0 30px 60px -30px rgba(0,0,0,.55);
+  }
+  .glass::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.16), transparent 45%);
+    pointer-events: none; z-index: -1;
+  }
+  .glass::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,0) 35%, rgba(255,255,255,0) 65%, rgba(201,168,76,.35));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+  .glass-light {
+    background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(255,255,255,.5));
+    border-color: rgba(255,255,255,.9);
+    box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(27,58,45,.04), 0 24px 60px -28px rgba(27,58,45,.28);
+  }
+  .glass-light::before { background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.9), transparent 45%); }
+  .glass-light::after { background: linear-gradient(160deg, #fff, rgba(255,255,255,0) 40%, rgba(201,168,76,.28)); }
+
+  /* ══ LOGO — glowing jar ═══════════════════════════════ */
+  .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--cream); font-weight: 600; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
+  .logo-jar { width: 30px; height: 30px; flex-shrink: 0; overflow: visible; animation: jarGlow 4s ease-in-out infinite; }
+  .logo-jar .core { animation: corePulse 4s ease-in-out infinite; transform-origin: 12px 15px; }
+  @keyframes jarGlow {
+    0%,100% { filter: drop-shadow(0 0 4px rgba(240,228,192,.45)) drop-shadow(0 0 10px rgba(201,168,76,.35)); }
+    50%     { filter: drop-shadow(0 0 7px rgba(240,228,192,.75)) drop-shadow(0 0 18px rgba(201,168,76,.6)); }
+  }
+  @keyframes corePulse { 0%,100% { opacity: .75; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.08); } }
+
+  /* ══ NAV ═════════════════════════════════════════════ */
+  .nav-shell { position: fixed; top: 14px; left: 0; right: 0; z-index: 100; display: flex; justify-content: center; padding: 0 1rem; pointer-events: none; }
+  nav {
+    pointer-events: auto; position: relative;
+    width: 100%; max-width: 980px;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .55rem .6rem .55rem 1.1rem; border-radius: 999px;
+    transition: background .4s var(--ease), max-width .5s var(--ease);
+  }
+  nav.glass { background: linear-gradient(145deg, rgba(27,58,45,.45), rgba(27,58,45,.25)); }
+  .nav-shell.scrolled nav { max-width: 860px; background: linear-gradient(145deg, rgba(11,29,21,.75), rgba(27,58,45,.6)); }
+  .nav-links { display: flex; gap: .25rem; list-style: none; }
+  .nav-links a { display: block; padding: .45rem .9rem; border-radius: 999px; color: rgba(250,247,242,.8); text-decoration: none; font-size: 14px; font-weight: 500; transition: background .25s, color .25s; }
+  .nav-links a:hover { background: rgba(255,255,255,.1); color: var(--cream); }
+  .nav-right { display: flex; align-items: center; gap: .25rem; }
+  .nav-cta { display: inline-flex; padding: .55rem 1.1rem; border-radius: 999px; background: var(--gold); color: var(--green-deep); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 18px -6px rgba(201,168,76,.7); transition: transform .25s var(--ease), background .25s; }
+  .nav-cta:hover { background: #d4b55a; transform: translateY(-1px); }
+  .menu-btn { display: none; background: none; border: 0; width: 38px; height: 38px; border-radius: 999px; cursor: pointer; color: var(--cream); }
+  .menu-btn span { display: block; width: 16px; height: 1.5px; background: currentColor; margin: 4px auto; border-radius: 2px; transition: transform .3s var(--ease); }
+  .nav-shell.open .menu-btn span:first-child { transform: translateY(2.75px) rotate(45deg); }
+  .nav-shell.open .menu-btn span:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+
+  /* ══ BUTTONS ═════════════════════════════════════════ */
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.6rem; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform .3s var(--ease), background .3s; }
+  .btn .arrow { transition: transform .3s var(--ease); }
+  .btn:hover .arrow { transform: translateX(3px); }
+  .btn-gold { background: var(--gold); color: var(--green-deep); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 14px 30px -12px rgba(201,168,76,.75); }
+  .btn-gold:hover { background: #d4b55a; transform: translateY(-2px); }
+  .btn-glass { color: var(--cream); border-radius: 999px; }
+  .btn-glass:hover { transform: translateY(-2px); }
+
+  /* ══ HERO — ethereal ═════════════════════════════════ */
+  .hero {
+    position: relative; overflow: hidden; color: var(--cream);
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 0 0;
+    background:
+      radial-gradient(60% 55% at 72% 52%, rgba(240,228,192,.20) 0%, rgba(201,168,76,.10) 30%, transparent 62%),
+      radial-gradient(50% 60% at 10% 90%, rgba(143,175,150,.22) 0%, transparent 60%),
+      radial-gradient(40% 40% at 20% 10%, rgba(44,84,68,.9) 0%, transparent 70%),
+      linear-gradient(180deg, #13301F 0%, var(--green-deep) 40%, var(--green-night) 100%);
+  }
+  .mist { position: absolute; inset: -20%; pointer-events: none; z-index: 0; filter: blur(60px); opacity: .55; }
+  .mist i { position: absolute; border-radius: 50%; }
+  .mist i:nth-child(1) { width: 46vw; height: 46vw; left: 50%; top: 20%; background: radial-gradient(circle, rgba(240,228,192,.30), transparent 60%); }
+  .mist i:nth-child(2) { width: 40vw; height: 40vw; left: 5%; top: 50%; background: radial-gradient(circle, rgba(143,175,150,.35), transparent 60%); animation-duration: 32s; }
+  .mist i:nth-child(3) { width: 30vw; height: 30vw; left: 30%; top: 5%; background: radial-gradient(circle, rgba(201,168,76,.22), transparent 60%); animation-duration: 20s; }
+  @keyframes drift { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-3vw, 2vw) scale(1.1); } 100% { transform: translate(2vw, -2vw) scale(.95); } }
+  .grain { position: absolute; inset: 0; opacity: .07; pointer-events: none; mix-blend-mode: overlay; z-index: 2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  .hero-grid { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 2rem; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem 1rem .4rem .45rem; border-radius: 999px; font-size: var(--fs-label); font-weight: 500; color: rgba(250,247,242,.88); margin-bottom: 1.75rem; }
+  .pill b { white-space: nowrap; flex-shrink: 0; background: var(--gold); color: var(--green-deep); font-size: 12px; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; }
+  .hero h1 { font-size: clamp(2.7rem, 5.6vw, 4.8rem); font-weight: 650; letter-spacing: -.045em; line-height: 1.02; margin-bottom: 1.6rem; }
+  .hero h1 .soft { background: linear-gradient(180deg, #fff 0%, rgba(250,247,242,.72) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero h1 em {
+    font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -.02em;
+    background: linear-gradient(100deg, var(--gold) 0%, #FFF4CF 50%, var(--gold) 100%); background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 6s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0%,100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+  .hero-sub { font-size: 18px; color: rgba(250,247,242,.78); max-width: 520px; line-height: 1.6; margin-bottom: 2.25rem; }
+  .hero-ctas { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+  /* the feed stage */
+  .jar-stage { position: relative; height: 600px; display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); place-items: center; min-width: 0; }
+  .jar-stage > * { grid-area: 1 / 1; }
+  .halo { width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(255,244,207,.35) 0%, rgba(201,168,76,.18) 30%, transparent 65%); filter: blur(20px); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes breathe { 0%,100% { transform: scale(.94); opacity: .85; } 50% { transform: scale(1.06); opacity: 1; } }
+
+
+
+  /* moving 9-grid feed */
+  .feed { position: relative; z-index: 1; width: min(480px, 94%); padding: 14px; border-radius: 30px; animation: drift 9s ease-in-out infinite; box-shadow: 0 50px 90px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25); }
+  @keyframes drift { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-12px) rotate(.5deg); } }
+  .feed-head { display: flex; align-items: center; gap: 10px; padding: 2px 4px 12px; }
+  .feed-avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #2F5A44, #0B1D15); box-shadow: 0 0 0 2px var(--gold), 0 0 16px rgba(201,168,76,.5); }
+  .feed-avatar .logo-jar { width: 24px; height: 24px; }
+  .feed-id { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+  .feed-id b { font-size: 14px; font-weight: 650; color: var(--cream); }
+  .feed-id small { font-size: 12px; color: rgba(250,247,242,.6); }
+  .feed-follow { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--green-deep); padding: .35rem .9rem; border-radius: 999px; background: linear-gradient(145deg, var(--gold-light), var(--gold)); }
+  .feed-window { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; aspect-ratio: 1; overflow: hidden; border-radius: 16px;
+    -webkit-mask: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
+  .feed-col { min-width: 0; overflow: hidden; }
+  .feed-track { display: flex; flex-direction: column; gap: 5px; padding-bottom: 5px; animation: feedUp 34s linear infinite; will-change: transform; }
+  .c-b .feed-track { animation-direction: reverse; animation-duration: 40s; }
+  .c-c .feed-track { animation-duration: 29s; animation-delay: -9s; }
+  .feed:hover .feed-track { animation-play-state: paused; }
+  @keyframes feedUp { to { transform: translateY(-50%); } }
+
+  .post { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 4px; container-type: inline-size; transition: transform .5s var(--ease), filter .5s var(--ease); }
+  .post:hover { transform: scale(1.04); filter: brightness(1.08); z-index: 2; }
+  .post > * { position: absolute; }
+  .post .tag { left: 6cqw; bottom: 6cqw; max-width: 90cqw; overflow: hidden; text-overflow: ellipsis; font-size: 7.6cqw; font-weight: 600; letter-spacing: -.01em; padding: 2.4cqw 4.6cqw; border-radius: 99px; white-space: nowrap; color: #FAF7F2;
+    background: rgba(11,29,21,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.18); }
+  .post .ico { top: 6cqw; right: 6cqw; width: 8cqw; height: 8cqw; border: 1.5px solid #fff; border-radius: 2px; opacity: .9; }
+  .post .ico.multi::before { content: ""; position: absolute; left: -3cqw; top: 2cqw; width: 100%; height: 100%; border-left: 1.5px solid #fff; border-bottom: 1.5px solid #fff; border-radius: 2px; }
+  .post .ico.reel { border-radius: 2.5cqw; } .post .ico.reel::before { content: ""; position: absolute; left: 2.8cqw; top: 1.8cqw; border-left: 3cqw solid #fff; border-top: 1.8cqw solid transparent; border-bottom: 1.8cqw solid transparent; }
+  .post em { font-family: var(--font-accent); font-style: italic; font-weight: 400; }
+
+  .p-ugc { background: radial-gradient(circle at 30% 25%, #F8E2C4, transparent 55%), linear-gradient(160deg, #E8B48F, #B76E5A 60%, #5E3A33); }
+  .p-ugc .bar { top: 4cqw; left: 6cqw; right: 20cqw; height: 1.2cqw; border-radius: 1cqw; background: rgba(255,255,255,.35); overflow: hidden; }
+  .p-ugc .bar::after { content: ""; position: absolute; inset: 0; width: 60%; background: #fff; }
+  .p-ugc .bk { border-radius: 50%; background: radial-gradient(circle, rgba(255,250,235,.85), transparent 65%); }
+  .p-ugc .b1 { width: 40cqw; height: 40cqw; right: -6cqw; top: 14cqw; } .p-ugc .b2 { width: 24cqw; height: 24cqw; left: 50cqw; bottom: 26cqw; opacity: .6; }
+  .p-ugc .cap { left: 7cqw; top: 26cqw; font-size: 10cqw; font-weight: 700; line-height: 1.2; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .p-ugc .cap em { color: #FFF4CF; }
+
+  .p-cal { background: linear-gradient(160deg, #FAF7F2, #F0E4C0); }
+  .p-cal .ttl, .p-chart .ttl { left: 7cqw; top: 7cqw; font-size: 9.5cqw; font-weight: 700; letter-spacing: -.02em; color: var(--green-deep); }
+  .p-cal .days { left: 7cqw; right: 7cqw; top: 26cqw; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.4cqw; }
+  .p-cal .days i { aspect-ratio: 1; border-radius: 2cqw; background: rgba(27,58,45,.09); }
+  .p-cal .days i.g { background: var(--gold); } .p-cal .days i.s { background: var(--sage); } .p-cal .days i.d { background: var(--green-deep); }
+
+  .p-chart { background: linear-gradient(180deg, #17301F, #0B1D15); }
+  .p-chart .ttl { color: #F0E4C0; }
+  .p-chart svg { left: 0; right: 0; bottom: 0; width: 100%; height: 70%; }
+
+  .p-flat { background: linear-gradient(135deg, #EDD3B6, #C98F6B); }
+  .p-flat .o { border-radius: 50%; box-shadow: 4cqw 6cqw 8cqw rgba(94,58,51,.35); }
+  .p-flat .o1 { width: 38cqw; height: 38cqw; left: 10cqw; top: 10cqw; background: radial-gradient(circle at 35% 30%, #FFFBEF, #E9DFC2); }
+  .p-flat .o2 { width: 26cqw; height: 26cqw; left: 58cqw; top: 16cqw; background: radial-gradient(circle at 35% 30%, #4E7A60, #1B3A2D); }
+  .p-flat .o3 { width: 18cqw; height: 18cqw; left: 54cqw; top: 52cqw; background: radial-gradient(circle at 35% 30%, #F3DE9C, #C9A84C); }
+  .p-flat .o4 { width: 30cqw; height: 12cqw; border-radius: 6cqw; left: 16cqw; top: 54cqw; transform: rotate(-18deg); background: linear-gradient(90deg, #FAF7F2, #E8DCC6); }
+
+  .p-hook { background: radial-gradient(circle at 75% 15%, #2F5A44, #0B1D15 70%); }
+  .p-hook .big, .p-voice .big { left: 7cqw; top: 24cqw; font-size: 15cqw; font-weight: 750; line-height: 1.02; letter-spacing: -.04em; color: #FAF7F2; }
+  .p-hook .big em, .p-voice .big em { color: #E5C877; }
+
+  .p-social { background: linear-gradient(160deg, #F6E1D8, #D9A99A); }
+  .p-social .heart { width: 34cqw; height: 34cqw; left: 33cqw; top: 22cqw; filter: drop-shadow(0 4cqw 8cqw rgba(150,70,60,.35)); animation: pop 3.2s ease-in-out infinite; }
+  @keyframes pop { 0%,100% { transform: scale(1); } 12% { transform: scale(1.18); } 24% { transform: scale(.96); } 36% { transform: scale(1); } }
+  .p-social .bub { height: 9cqw; border-radius: 6cqw; background: rgba(255,255,255,.85); }
+  .p-social .u1 { width: 30cqw; left: 8cqw; top: 12cqw; } .p-social .u2 { width: 22cqw; right: 8cqw; top: 62cqw; }
+
+  .p-board { background: linear-gradient(160deg, #F0E4C0, #E3D3A4); }
+  .p-board .frames { left: 7cqw; right: 7cqw; top: 13cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4cqw; }
+  .p-board .frames i { aspect-ratio: 9 / 15; border-radius: 3cqw; background: linear-gradient(170deg, #4E7A60, #1B3A2D); box-shadow: 0 3cqw 6cqw rgba(27,58,45,.25); }
+  .p-board .frames i:nth-child(2) { background: linear-gradient(170deg, #E8B48F, #B76E5A); } .p-board .frames i:nth-child(3) { background: linear-gradient(170deg, #C9A84C, #8E7330); }
+
+  .p-sale { background: radial-gradient(circle at 80% 10%, #FFF4CF, transparent 50%), linear-gradient(145deg, #F0E4C0, #C9A84C 55%, #9C7A2A); }
+  .p-sale .num { left: 7cqw; top: 18cqw; font-size: 27cqw; font-weight: 800; letter-spacing: -.06em; color: var(--green-deep); line-height: 1; }
+  .p-sale .sub { left: 8cqw; top: 50cqw; font-size: 8cqw; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--green-deep); }
+
+  .p-audit { background: linear-gradient(150deg, #A7C3AC, #4E7A60); }
+  .p-audit .ring2 { left: 28cqw; top: 14cqw; width: 44cqw; height: 44cqw; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle, #FFF4CF 0 54%, transparent 55%), conic-gradient(#FFF4CF 0 80%, rgba(255,255,255,.25) 0); }
+  .p-audit .ring2 svg { width: 50%; height: 50%; }
+
+  .p-ad { background: radial-gradient(circle at 50% 45%, #2F5A44, #12261C 72%); }
+  .p-ad .spon { left: 7cqw; top: 7cqw; font-size: 7.5cqw; color: rgba(250,247,242,.7); }
+  .p-ad .ped { left: 22cqw; top: 58cqw; width: 56cqw; height: 12cqw; border-radius: 50%; background: radial-gradient(rgba(229,200,119,.55), transparent 70%); }
+  .p-ad .bottle { left: 39cqw; top: 26cqw; width: 22cqw; height: 38cqw; border-radius: 5cqw; background: linear-gradient(90deg, #C9A84C, #FFF8E6 38%, #E9DFC2 70%, #B9984A); }
+  .p-ad .bottle::before { content: ""; position: absolute; left: 5cqw; top: -7cqw; width: 12cqw; height: 8cqw; border-radius: 2cqw; background: #0B1D15; }
+
+  .p-store { background: linear-gradient(160deg, #FFFFFF, #F4EFE6); }
+  .p-store .shelf { left: 7cqw; right: 7cqw; top: 7cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; }
+  .p-store .shelf i { aspect-ratio: 1.25; border-radius: 3cqw; background: radial-gradient(circle at 50% 55%, #4E7A60 0 22%, transparent 23%), #EDE6D8; }
+  .p-store .shelf i:nth-child(2) { background: radial-gradient(circle at 50% 55%, #C9A84C 0 22%, transparent 23%), #F3E7CC; }
+  .p-store .shelf i:nth-child(3) { background: radial-gradient(circle at 50% 55%, #D9A99A 0 22%, transparent 23%), #F6E6E0; }
+  .p-store .shelf i:nth-child(4) { background: radial-gradient(circle at 50% 55%, #1B3A2D 0 22%, transparent 23%), #E3ECE5; }
+
+  .p-voice { background: linear-gradient(150deg, #1B3A2D, #2F5A44); }
+  .p-voice .q { left: 6cqw; top: -4cqw; font-family: var(--font-accent); font-size: 40cqw; line-height: 1; color: rgba(229,200,119,.5); }
+  .p-voice .big { top: 30cqw; }
+
+  .orbit-chip { position: absolute; display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--cream); white-space: nowrap; animation: bob 7s ease-in-out infinite; z-index: 2; }
+  .orbit-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #FFF4CF; box-shadow: 0 0 10px 2px rgba(240,228,192,.8); }
+  .orbit-chip.c1 { top: 2%; left: 2%; }
+  .orbit-chip.c2 { bottom: 9%; right: -4%; animation-delay: -2.5s; }
+  .orbit-chip.c3 { top: 56%; left: -6%; animation-delay: -5s; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .proof-strip { position: relative; z-index: 3; margin-top: 3rem; display: grid; grid-template-columns: repeat(4, 1fr); border-radius: var(--r-lg); overflow: hidden; }
+  .proof-item { padding: 1.5rem 1.75rem; border-right: 1px solid rgba(255,255,255,.08); }
+  .proof-item:last-child { border-right: 0; }
+  .proof-number { display: block; font-size: 2rem; font-weight: 650; letter-spacing: -.04em; line-height: 1; color: var(--cream); }
+  .proof-number.gold { color: var(--gold); }
+  .proof-label { display: block; font-size: 14px; color: rgba(250,247,242,.62); margin-top: .5rem; }
+
+  .marquee { position: relative; z-index: 3; margin-top: 3rem; padding: 1.3rem 0 1.5rem; border-top: 1px solid rgba(255,255,255,.07); overflow: hidden;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .marquee-track { display: flex; gap: 2.5rem; width: max-content; animation: scroll 40s linear infinite; }
+  .marquee-track span { font-size: 15px; color: rgba(250,247,242,.5); white-space: nowrap; display: flex; align-items: center; gap: 2.5rem; }
+  .marquee-track span::after { content: "✦"; color: var(--gold); opacity: .6; font-size: 11px; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ══ SECTION BASICS ══════════════════════════════════ */
+  section { position: relative; }
+  .sec { padding: 7.5rem 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: 14px; font-weight: 600; color: var(--gold); margin-bottom: 1rem; }
+  .eyebrow::before { content: ""; width: 18px; height: 1.5px; background: currentColor; border-radius: 2px; }
+  .h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); font-weight: 650; letter-spacing: -.04em; line-height: 1.06; color: var(--green-deep); max-width: 820px; }
+  .h2 em { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -.02em; color: var(--gold); }
+  .lead { font-size: var(--fs-body); line-height: 1.65; color: var(--text-mid); max-width: 600px; margin-top: 1.25rem; }
+  .dark { background: var(--green-deep); color: var(--cream); overflow: hidden; }
+  .dark .h2 { color: var(--cream); }
+  .dark .lead { color: rgba(250,247,242,.72); }
+  .field { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; }
+  .field.g { background: rgba(201,168,76,.26); }
+  .field.s { background: rgba(143,175,150,.32); }
+  .sec > .wrap, section > .wrap { position: relative; z-index: 1; }
+  .aurora { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .aurora i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .5; }
+
+  /* ══ PROBLEM ═════════════════════════════════════════ */
+  .problem { background: linear-gradient(180deg, var(--green-night) 0%, var(--green-deep) 100%); }
+  .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .problem-card { padding: 2rem; transition: transform .5s var(--ease); }
+  .problem-card:hover { transform: translateY(-6px); }
+  .problem-card strong { display: block; font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; color: var(--cream); margin-bottom: .9rem; }
+  .problem-card p { font-size: var(--fs-small); color: var(--green-sage); line-height: 1.6; display: flex; gap: .6rem; }
+  .problem-card p::before { content: "→"; color: var(--gold); }
+
+  /* ══ ABOUT ═══════════════════════════════════════════ */
+  .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+  .about-copy p { color: var(--text-mid); line-height: 1.7; margin-bottom: 1.1rem; max-width: 560px; }
+  .about-copy p strong { color: var(--green-deep); font-weight: 600; }
+  .cap-card { padding: 2rem; }
+  .cap-card h3 { font-size: 15px; font-weight: 600; color: var(--green-deep); margin-bottom: 1.1rem; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill { font-size: 14px; font-weight: 500; padding: .45rem .95rem; border-radius: 999px; color: var(--green-deep); background: rgba(27,58,45,.06); border: 1px solid rgba(27,58,45,.08); }
+  .ai-line { display: flex; gap: .85rem; align-items: center; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(27,58,45,.08); font-size: var(--fs-small); color: var(--text-mid); }
+  .ai-line b { font-size: 22px; font-weight: 700; letter-spacing: -.03em; color: var(--green-deep); }
+
+  /* proof package */
+  .proof-callout {
+    margin-top: 5rem; border-radius: var(--r-xl); padding: 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    background: radial-gradient(120% 140% at 100% 0%, rgba(201,168,76,.35), transparent 50%), linear-gradient(140deg, var(--green-deep), var(--green-night));
+    color: var(--cream); overflow: hidden; position: relative;
+  }
+  .proof-badge { display: inline-block; background: rgba(201,168,76,.16); color: var(--gold); border: 1px solid rgba(201,168,76,.35); font-size: var(--fs-label); font-weight: 600; padding: .3rem .8rem; border-radius: 999px; margin-bottom: 1rem; }
+  .proof-callout h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.1; margin-bottom: 1rem; }
+  .proof-callout > div > p { color: rgba(250,247,242,.72); line-height: 1.6; margin-bottom: 1.75rem; }
+  .pkg { padding: 1.5rem; border-radius: var(--r-lg); }
+  .pkg-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1rem; }
+  .pkg-name { font-size: 18px; font-weight: 600; }
+  .pkg-sub { font-size: 14px; color: rgba(250,247,242,.6); }
+  .pkg-price { font-family: var(--font-accent); font-size: 44px; line-height: 1; color: var(--gold); }
+  .progress { height: 6px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; margin-bottom: 1.1rem; }
+  .progress i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--green-sage), var(--gold)); transition: width 2s var(--ease) .4s; }
+  .in .progress i { width: 100%; }
+  .checks { list-style: none; display: grid; gap: .5rem; }
+  .checks li { display: flex; align-items: center; gap: .75rem; padding: .7rem .85rem; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07); font-size: var(--fs-small); opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+  .in .checks li { opacity: 1; transform: none; }
+  .in .checks li:nth-child(1) { transition-delay: .5s; } .in .checks li:nth-child(2) { transition-delay: .75s; }
+  .in .checks li:nth-child(3) { transition-delay: 1s; }  .in .checks li:nth-child(4) { transition-delay: 1.25s; }
+  .tick { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: rgba(201,168,76,.2); color: var(--gold); }
+
+  /* ══ WORK ════════════════════════════════════════════ */
+  .work { background: var(--cream-dark); overflow: hidden; }
+  .nda-note { font-size: 14px; color: var(--text-light); margin-top: 1rem; }
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .case { padding: 2rem; display: flex; flex-direction: column; transition: transform .5s var(--ease); }
+  .case:hover { transform: translateY(-6px); }
+  .case-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .case-num { font-size: 14px; font-weight: 600; color: var(--gold); }
+  .case-tag { font-size: 12px; font-weight: 600; padding: .25rem .7rem; border-radius: 99px; }
+  .case-tag.enterprise { background: #EAF0FF; color: #1E3A8A; }
+  .case-tag.ecom { background: #E8F0E8; color: #2A5C2A; }
+  .case-tag.social { background: #FDE8F0; color: #7A1040; }
+  .case h3 { font-size: 21px; font-weight: 650; letter-spacing: -.025em; line-height: 1.25; color: var(--green-deep); margin-bottom: .6rem; }
+  .case-client { font-size: 14px; color: var(--text-light); margin-bottom: 1rem; }
+  .case-body { font-size: var(--fs-small); color: var(--text-mid); line-height: 1.6; flex: 1; }
+  .metrics { display: grid; gap: .5rem; margin-top: 1.5rem; }
+  .metric { display: flex; align-items: baseline; gap: .75rem; padding: .7rem .9rem; border-radius: 14px; background: rgba(27,58,45,.05); }
+  .metric b { font-size: 15px; font-weight: 700; color: var(--green-deep); white-space: nowrap; }
+  .metric span { font-size: 14px; color: var(--text-light); }
+  .case.feature { background: linear-gradient(150deg, var(--green-deep), var(--green-night)); border-color: transparent; }
+  .case.feature h3 { color: var(--cream); }
+  .case.feature .case-client { color: rgba(250,247,242,.55); }
+  .case.feature .case-body { color: rgba(250,247,242,.75); }
+  .case.feature .metric { background: rgba(255,255,255,.07); }
+  .case.feature .metric b { color: var(--gold); }
+  .case.feature .metric span { color: rgba(250,247,242,.6); }
+
+  /* ══ SERVICES ════════════════════════════════════════ */
+  .services { overflow: hidden; }
+  .services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  .link { color: var(--green-deep); font-weight: 600; text-decoration: none; font-size: 15px; border-bottom: 1.5px solid var(--gold); padding-bottom: 2px; }
+  .services-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.1rem; margin-top: 3rem; }
+  .services-grid .service { grid-column: span 2; }
+  .services-grid .service:nth-child(n+4) { grid-column: span 3; }
+  .service { padding: 1.75rem; display: flex; flex-direction: column; transition: transform .5s var(--ease); }
+  .service:hover { transform: translateY(-6px); }
+  .service-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+  .icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--gold); background: linear-gradient(145deg, var(--green-deep), var(--green-mid)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 8px 18px -8px rgba(27,58,45,.6); }
+  .badge-rb { font-size: 12px; font-weight: 600; color: #7A6320; background: var(--gold-light); padding: .25rem .65rem; border-radius: 20px; }
+  .service h3 { font-size: 18px; font-weight: 650; letter-spacing: -.02em; color: var(--green-deep); margin-bottom: .45rem; }
+  .service p { font-size: var(--fs-small); color: var(--text-mid); line-height: 1.55; flex: 1; }
+  .service-price { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(27,58,45,.08); font-size: 15px; color: var(--text-light); }
+  .service-price b { color: var(--green-deep); font-weight: 700; }
+
+  /* ══ EXPERIENCE (compact) ════════════════════════════ */
+  .roles { margin-top: 3rem; display: grid; gap: .6rem; }
+  .role { display: grid; grid-template-columns: 150px 1fr 1.1fr; gap: 1.5rem; align-items: center; padding: 1.15rem 1.5rem; border-radius: 18px; transition: transform .4s var(--ease); }
+  .role:hover { transform: translateX(6px); }
+  .role-when { font-size: 14px; font-weight: 600; color: var(--gold); }
+  .role-title { font-size: 17px; font-weight: 600; color: var(--cream); letter-spacing: -.01em; }
+  .role-where { font-size: 15px; color: rgba(250,247,242,.62); }
+  .timeline { margin-top: 3rem; display: grid; gap: .8rem; }
+  .timeline-item { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: 2.5rem; padding: 1.75rem 2rem; border-radius: 22px; transition: transform .4s var(--ease); }
+  .timeline-item:hover { transform: translateX(6px); }
+  .timeline-item.flag { background: linear-gradient(120deg, rgba(201,168,76,.28), rgba(255,255,255,.05)); }
+  .tl-date { font-size: 14px; font-weight: 600; color: var(--gold); margin-bottom: .45rem; }
+  .tl-company { font-size: 17px; font-weight: 600; color: var(--cream); letter-spacing: -.01em; line-height: 1.35; }
+  .tl-type { font-size: 14px; color: rgba(250,247,242,.55); margin-top: .3rem; }
+  .tl-role { font-size: 17px; font-weight: 600; color: var(--gold-light); margin-bottom: .7rem; }
+  .tl-bullets { list-style: none; display: grid; gap: .5rem; }
+  .tl-bullets li { position: relative; padding-left: 1.2rem; font-size: 15px; line-height: 1.55; color: rgba(250,247,242,.75); }
+  .tl-bullets li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px rgba(201,168,76,.8); }
+  .role.flag { background: linear-gradient(120deg, rgba(201,168,76,.28), rgba(255,255,255,.05)); }
+
+  /* ══ PROCESS ═════════════════════════════════════════ */
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; margin-top: 3rem; position: relative; }
+  .step { padding: 1.75rem; transition: transform .5s var(--ease); }
+  .step:hover { transform: translateY(-6px); }
+  .step-num { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-size: 15px; font-weight: 700; color: var(--green-deep); background: linear-gradient(145deg, var(--gold-light), var(--gold)); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 8px 18px -8px rgba(201,168,76,.8); margin-bottom: 1.25rem; }
+  .step h4 { font-size: 18px; font-weight: 650; letter-spacing: -.02em; color: var(--green-deep); margin-bottom: .4rem; }
+  .step p { font-size: var(--fs-small); color: var(--text-mid); line-height: 1.55; }
+  .step-line { position: absolute; top: calc(1.75rem + 21px); left: 8%; right: 8%; height: 1.5px; background: repeating-linear-gradient(90deg, rgba(201,168,76,.5) 0 6px, transparent 6px 12px); z-index: -1; }
+
+  /* ══ CONTACT ═════════════════════════════════════════ */
+  .contact { background: radial-gradient(120% 90% at 50% 100%, var(--green-mid) 0%, var(--green-deep) 45%, var(--green-night) 100%); color: var(--cream); overflow: hidden; text-align: center; }
+  .contact .sec { padding: 8.5rem 0; }
+  .contact .h2 { color: var(--cream); margin: 0 auto; font-size: clamp(2.3rem, 5.2vw, 4.4rem); }
+  .contact .lead { margin: 1.4rem auto 2.4rem; color: rgba(250,247,242,.72); }
+  .contact .eyebrow { justify-content: center; }
+  .contact-links { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+  .contact .logo-jar { width: 56px; height: 56px; margin: 0 auto 1.5rem; display: block; }
+
+  footer { background: var(--green-night); padding: 2rem 0; font-size: 14px; color: #6A8578; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  footer a { color: var(--green-sage); text-decoration: none; }
+  footer a:hover { color: var(--gold); }
+
+  /* ══ REVEAL ══════════════════════════════════════════ */
+  .js .reveal { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; filter: none; }
+  .js .reveal.d1 { transition-delay: .08s; } .js .reveal.d2 { transition-delay: .16s; } .js .reveal.d3 { transition-delay: .24s; } .js .reveal.d4 { transition-delay: .32s; }
+
+  /* ══ RESPONSIVE ══════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
+    .jar-stage { height: 520px; order: -1; margin-bottom: -1rem; }
+    .about-grid, .proof-callout { grid-template-columns: 1fr; gap: 2rem; }
+    .cases { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid .service, .services-grid .service:nth-child(n+4) { grid-column: auto; }
+    .services-grid .service:last-child { grid-column: 1 / -1; }
+    .cases .case.feature { grid-column: span 2; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .step-line { display: none; }
+    .role { grid-template-columns: 130px 1fr; }
+    .role-where { grid-column: 2; margin-top: -1.2rem; }
+  }
+  @media (max-width: 760px) {
+    :root { --fs-body: 16px; }
+    .wrap { padding: 0 1.25rem; }
+    .nav-links { position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; padding: .6rem; border-radius: 22px;
+      background: rgba(11,29,21,.88); -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%);
+      border: 1px solid rgba(255,255,255,.14); opacity: 0; transform: translateY(-8px) scale(.98); pointer-events: none; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+    .nav-links a { padding: .8rem 1rem; font-size: 16px; }
+    .nav-shell.open .nav-links { opacity: 1; transform: none; pointer-events: auto; }
+    .menu-btn { display: block; }
+    nav { padding-left: .9rem; }
+    .nav-cta { padding: .5rem .9rem; font-size: 13px; }
+    .hero { padding-top: 6rem; }
+    .jar-stage { height: 460px; }
+      .halo { width: 360px; height: 360px; }
+    .feed { width: min(330px, 88%); padding: 10px; border-radius: 24px; }
+    .feed-head { padding-bottom: 8px; }
+    .feed-avatar { width: 32px; height: 32px; }
+    .feed-window { gap: 4px; border-radius: 12px; } .feed-track { gap: 4px; padding-bottom: 4px; }
+        .orbit-chip { font-size: 13px; padding: .45rem .85rem; }
+    .orbit-chip.c1 { left: 0; top: 4%; } .orbit-chip.c2 { right: 0; bottom: 3%; } .orbit-chip.c3 { display: none; }
+    .proof-strip { grid-template-columns: 1fr 1fr; }
+    .proof-item:nth-child(2) { border-right: 0; }
+    .proof-item:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.08); }
+    .sec { padding: 5.5rem 0; }
+    .contact .sec { padding: 6rem 0; }
+    .problem-grid, .services-grid, .process-steps, .cases { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 1fr; gap: .9rem; }
+    .cases .case.feature { grid-column: auto; }
+    .proof-callout { padding: 2rem 1.4rem; }
+    .role { grid-template-columns: 1fr; gap: .2rem; }
+    .role-where { grid-column: auto; margin-top: 0; }
+  }
+  @media (max-width: 420px) { .hero-ctas .btn { width: 100%; justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; filter: none; }
+    .feed-window { overflow-y: hidden; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Reusable logo jar -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lj-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8CF85"/><stop offset="1" stop-color="#A8873A"/></linearGradient>
+    <radialGradient id="lj-core"><stop offset="0" stop-color="#FFF8E1"/><stop offset=".45" stop-color="#F0E4C0"/><stop offset="1" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>
+    <symbol id="logo-jar" viewBox="0 0 24 24">
+      <rect x="7" y="1.8" width="10" height="3.4" rx="1.1" fill="url(#lj-lid)"/>
+      <path d="M8 5.6h8v1.3c0 .9 3.6 1.7 3.6 4.5V19a3 3 0 0 1-3 3H7.4a3 3 0 0 1-3-3v-7.6C4.4 8.6 8 7.8 8 6.9Z" fill="rgba(255,255,255,.10)"/>
+      <circle class="core" cx="12" cy="15" r="5.2" fill="url(#lj-core)"/>
+      <circle cx="10.5" cy="13.5" r=".7" fill="#FFF8E1"/><circle cx="13.6" cy="16.6" r=".55" fill="#FFF8E1"/>
+      <path d="M8 5.6h8v1.3c0 .9 3.6 1.7 3.6 4.5V19a3 3 0 0 1-3 3H7.4a3 3 0 0 1-3-3v-7.6C4.4 8.6 8 7.8 8 6.9Z" fill="none" stroke="#F0E4C0" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M6.6 11.5v5.5" stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ══ NAV ══ -->
+<div class="nav-shell" id="navShell">
+  <nav class="glass" aria-label="Main">
+    <a href="#top" class="brand"><svg class="logo-jar" aria-hidden="true"><use href="#logo-jar"/></svg>ONJ Marketing</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#services">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="https://tally.so/r/7RggaR" class="nav-cta">Get in touch</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    </div>
+  </nav>
+</div>
+
+<!-- ══ HERO ══ -->
+<header class="hero" id="top">
+  <div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="pill glass reveal"><b>17+ yrs</b> Brand growth consultant · PH-based, international clients</div>
+        <h1 class="reveal d1"><span class="soft">Your brand deserves a strategy,</span> <em>not just a content schedule.</em></h1>
+        <p class="hero-sub reveal d2">Hi, I'm Krystle. I grew global FMCG brands at one of Southeast Asia's biggest ecommerce platforms. Now I bring that strategy to growing brands — without agency prices.</p>
+        <div class="hero-ctas reveal d3">
+          <a href="https://tally.so/r/7RggaR" class="btn btn-gold">Get in touch <span class="arrow">→</span></a>
+          <a href="#work" class="btn btn-glass glass">See my work</a>
+        </div>
+      </div>
+
+      <!-- Moving 9-grid feed of services -->
+      <div class="jar-stage reveal d2" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="feed glass">
+          <div class="feed-head">
+            <span class="feed-avatar"><svg class="logo-jar"><use href="#logo-jar"/></svg></span>
+            <span class="feed-id"><b>onj.marketing</b><small>Brand growth studio</small></span>
+            <span class="feed-follow">Follow</span>
+          </div>
+          <div class="feed-window">
+            <div class="feed-col c-a"><div class="feed-track"><div class="post p-ugc"><span class="ico reel"></span><span class="bar"></span><i class="bk b1"></i><i class="bk b2"></i><span class="cap">POV: you finally<br>found <em>the one</em></span><span class="tag">UGC direction</span></div><div class="post p-cal"><span class="ico multi"></span><span class="ttl">This week</span><span class="days"><i class="g"></i><i class=""></i><i class="s"></i><i class=""></i><i class="d"></i><i class=""></i><i class="g"></i><i class=""></i><i class="s"></i><i class=""></i><i class="g"></i><i class=""></i><i class="d"></i><i class=""></i></span><span class="tag">Content strategy</span></div><div class="post p-chart"><span class="ico multi"></span><span class="ttl">Sales ↑</span><svg viewBox="0 0 100 60" preserveAspectRatio="none"><defs><linearGradient id="chA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5C877" stop-opacity=".55"/><stop offset="1" stop-color="#E5C877" stop-opacity="0"/></linearGradient></defs><path d="M0 52 L16 46 L30 48 L46 34 L60 37 L76 20 L100 8 V60 H0Z" fill="url(#chA)"/><path d="M0 52 L16 46 L30 48 L46 34 L60 37 L76 20 L100 8" fill="none" stroke="#F0E4C0" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><span class="tag">Reporting</span></div><div class="post p-flat"><span class="ico multi"></span><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i><i class="o o4"></i><span class="tag">Social content</span></div><div class="post p-ugc"><span class="ico reel"></span><span class="bar"></span><i class="bk b1"></i><i class="bk b2"></i><span class="cap">POV: you finally<br>found <em>the one</em></span><span class="tag">UGC direction</span></div><div class="post p-cal"><span class="ico multi"></span><span class="ttl">This week</span><span class="days"><i class="g"></i><i class=""></i><i class="s"></i><i class=""></i><i class="d"></i><i class=""></i><i class="g"></i><i class=""></i><i class="s"></i><i class=""></i><i class="g"></i><i class=""></i><i class="d"></i><i class=""></i></span><span class="tag">Content strategy</span></div><div class="post p-chart"><span class="ico multi"></span><span class="ttl">Sales ↑</span><svg viewBox="0 0 100 60" preserveAspectRatio="none"><defs><linearGradient id="chB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5C877" stop-opacity=".55"/><stop offset="1" stop-color="#E5C877" stop-opacity="0"/></linearGradient></defs><path d="M0 52 L16 46 L30 48 L46 34 L60 37 L76 20 L100 8 V60 H0Z" fill="url(#chB)"/><path d="M0 52 L16 46 L30 48 L46 34 L60 37 L76 20 L100 8" fill="none" stroke="#F0E4C0" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><span class="tag">Reporting</span></div><div class="post p-flat"><span class="ico multi"></span><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i><i class="o o4"></i><span class="tag">Social content</span></div></div></div>
+            <div class="feed-col c-b"><div class="feed-track"><div class="post p-hook"><span class="ico reel"></span><span class="big">Stop the<br><em>scroll.</em></span><span class="tag">Hooks &amp; scripts</span></div><div class="post p-social"><span class="ico multi"></span><svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.1 4.3 2.4.8-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21Z" fill="#fff"/></svg><span class="bub u1"></span><span class="bub u2"></span><span class="tag">Social media</span></div><div class="post p-board"><span class="ico multi"></span><span class="frames"><i></i><i></i><i></i></span><span class="tag">Creative direction</span></div><div class="post p-sale"><span class="ico multi"></span><span class="num">11.11</span><span class="sub">Mega sale</span><span class="tag">Ecommerce growth</span></div><div class="post p-hook"><span class="ico reel"></span><span class="big">Stop the<br><em>scroll.</em></span><span class="tag">Hooks &amp; scripts</span></div><div class="post p-social"><span class="ico multi"></span><svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.1 4.3 2.4.8-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21Z" fill="#fff"/></svg><span class="bub u1"></span><span class="bub u2"></span><span class="tag">Social media</span></div><div class="post p-board"><span class="ico multi"></span><span class="frames"><i></i><i></i><i></i></span><span class="tag">Creative direction</span></div><div class="post p-sale"><span class="ico multi"></span><span class="num">11.11</span><span class="sub">Mega sale</span><span class="tag">Ecommerce growth</span></div></div></div>
+            <div class="feed-col c-c"><div class="feed-track"><div class="post p-audit"><span class="ico multi"></span><span class="ring2"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#1B3A2D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tag">Brand audits</span></div><div class="post p-ad"><span class="ico reel"></span><span class="spon">Sponsored</span><i class="ped"></i><i class="bottle"></i><span class="tag">Meta &amp; TikTok ads</span></div><div class="post p-store"><span class="ico multi"></span><span class="shelf"><i></i><i></i><i></i><i></i></span><span class="tag">Storefront audits</span></div><div class="post p-voice"><span class="ico multi"></span><span class="q">&ldquo;</span><span class="big">Sound like<br><em>you.</em></span><span class="tag">Brand voice</span></div><div class="post p-audit"><span class="ico multi"></span><span class="ring2"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#1B3A2D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tag">Brand audits</span></div><div class="post p-ad"><span class="ico reel"></span><span class="spon">Sponsored</span><i class="ped"></i><i class="bottle"></i><span class="tag">Meta &amp; TikTok ads</span></div><div class="post p-store"><span class="ico multi"></span><span class="shelf"><i></i><i></i><i></i><i></i></span><span class="tag">Storefront audits</span></div><div class="post p-voice"><span class="ico multi"></span><span class="q">&ldquo;</span><span class="big">Sound like<br><em>you.</em></span><span class="tag">Brand voice</span></div></div></div>
+          </div>
+        </div>
+        <span class="orbit-chip glass c1">Strategy first</span>
+        <span class="orbit-chip glass c2">Content that converts</span>
+        <span class="orbit-chip glass c3">Enterprise-level thinking</span>
+      </div>
+    </div>
+
+    <div class="proof-strip glass reveal">
+      <div class="proof-item"><span class="proof-number" data-count="17" data-suffix="+">17+</span><span class="proof-label">Years in marketing</span></div>
+      <div class="proof-item"><span class="proof-number" data-count="10" data-suffix="+">10+</span><span class="proof-label">Brands managed</span></div>
+      <div class="proof-item"><span class="proof-number">SE Asia</span><span class="proof-label">Enterprise-level platform</span></div>
+      <div class="proof-item"><span class="proof-number gold">$97</span><span class="proof-label">Zero-risk starter</span></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Social Media Strategy</span><span>Content Strategy</span><span>Ecommerce Growth</span><span>Meta &amp; TikTok Ads</span><span>UGC Direction</span><span>Brand Audits</span>
+      <span>Social Media Strategy</span><span>Content Strategy</span><span>Ecommerce Growth</span><span>Meta &amp; TikTok Ads</span><span>UGC Direction</span><span>Brand Audits</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══ PROBLEM ══ -->
+<section class="problem dark">
+  <div class="aurora" aria-hidden="true"><i style="width:600px;height:600px;right:5%;bottom:-320px;background:radial-gradient(circle,rgba(201,168,76,.4),transparent 65%)"></i></div>
+  <div class="sec">
+    <div class="wrap">
+      <p class="eyebrow reveal">Sound familiar?</p>
+      <h2 class="h2 reveal d1">Most brands get stuck <em>in the same three places.</em></h2>
+      <div class="problem-grid">
+        <div class="problem-card glass reveal d1"><strong>“We post consistently, but nothing's growing.”</strong><p>Content without strategy is just noise.</p></div>
+        <div class="problem-card glass reveal d2"><strong>“We hired someone before and it didn't work.”</strong><p>I start with your brand and customer, before anything is created.</p></div>
+        <div class="problem-card glass reveal d3"><strong>“We can't afford a big agency.”</strong><p>You need senior-level thinking, not agency overhead.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="sec" style="overflow:hidden">
+  <div class="field g" style="width:520px;height:520px;top:4%;right:-160px"></div>
+  <div class="field s" style="width:480px;height:480px;bottom:6%;left:-180px"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">About</p>
+    <h2 class="h2 reveal d1">Strategy first. <em>Always.</em></h2>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p><strong>I'm Krystle — a brand growth consultant with 17+ years in marketing across social, ecommerce and content.</strong> As a Key Account Manager at one of Southeast Asia's top ecommerce platforms, I grew global FMCG and retail brands through real commercial strategy.</p>
+        <p>Now I work with a small group of growing brands. No pretty feeds for their own sake — just content that reaches the right people and moves them to buy.</p>
+      </div>
+
+      <div class="cap-card glass glass-light reveal d1">
+        <h3>What I do</h3>
+        <div class="skills">
+          <span class="skill">Social media strategy</span>
+          <span class="skill">Content strategy</span>
+          <span class="skill">Ecommerce growth</span>
+          <span class="skill">Meta &amp; TikTok ads</span>
+          <span class="skill">UGC direction</span>
+          <span class="skill">Brand audits</span>
+        </div>
+        <div class="ai-line"><b>AI+</b> Faster production, still on-brand.</div>
+      </div>
+    </div>
+
+    <!-- PROOF PACKAGE -->
+    <div class="proof-callout reveal">
+      <div>
+        <span class="proof-badge">✦ Zero-risk starter</span>
+        <h3>Not sure yet? Start with the Proof Package.</h3>
+        <p>Real, usable work in 5 business days. No contract, no commitment.</p>
+        <a href="https://tally.so/r/7RggaR" class="btn btn-gold">Claim your spot <span class="arrow">→</span></a>
+      </div>
+      <div class="pkg glass">
+        <div class="pkg-head">
+          <div><div class="pkg-name">The Proof Package</div><div class="pkg-sub">One-time · 5 business days</div></div>
+          <div class="pkg-price">$97</div>
+        </div>
+        <div class="progress"><i></i></div>
+        <ul class="checks">
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3L9.5 3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Full brand audit</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3L9.5 3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>7-day content calendar</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3L9.5 3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>UGC script or ad brief</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3L9.5 3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Brand voice document</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WORK ══ -->
+<section id="work" class="work">
+  <div class="sec">
+    <div class="field g" style="width:600px;height:600px;top:20%;left:-220px"></div>
+    <div class="field s" style="width:520px;height:520px;bottom:-120px;right:-160px"></div>
+    <div class="wrap">
+      <p class="eyebrow reveal">Selected Work</p>
+      <h2 class="h2 reveal d1">Proven across channels, <em>categories and scale.</em></h2>
+      <p class="nda-note reveal d2">Enterprise and agency work is under NDA, so scope is described and names are withheld.</p>
+
+      <div class="cases">
+        <article class="case feature glass reveal d1">
+          <div class="case-top"><span class="case-num">01</span><span class="case-tag enterprise">Enterprise</span></div>
+          <h3>Grew platform share for global FMCG brands</h3>
+          <p class="case-client">Top SE Asia ecommerce platform · Key Account Manager</p>
+          <p class="case-body">Ran brand campaigns, closed year-long investment deals and led Joint Business Planning.</p>
+          <div class="metrics">
+            <div class="metric"><b>10+</b><span>campaigns at once</span></div>
+            <div class="metric"><b>Year-long</b><span>brand deals closed</span></div>
+            <div class="metric"><b>↑ Share</b><span>vs. competitor platforms</span></div>
+          </div>
+        </article>
+
+        <article class="case glass glass-light reveal d2">
+          <div class="case-top"><span class="case-num">02</span><span class="case-tag ecom">Ecommerce</span></div>
+          <h3>Scaled lifestyle &amp; fashion brands on local marketplaces</h3>
+          <p class="case-client">Leading ecommerce enabler · Client Success Manager</p>
+          <p class="case-body">Owned commercial growth, seasonal buying and campaign strategy for a multi-brand portfolio.</p>
+          <div class="metrics">
+            <div class="metric"><b>Multi-brand</b><span>portfolio</span></div>
+            <div class="metric"><b>Seasonal</b><span>buying led</span></div>
+            <div class="metric"><b>Full-funnel</b><span>campaigns</span></div>
+          </div>
+        </article>
+
+        <article class="case glass glass-light reveal d3">
+          <div class="case-top"><span class="case-num">03</span><span class="case-tag social">Social Media</span></div>
+          <h3>Built a beauty clinic's content engine from scratch</h3>
+          <p class="case-client">Premium beauty clinic &amp; brow studio · Social Media Manager</p>
+          <p class="case-body">Strategy, monthly calendar, ads, and the SOPs that let the team run it on their own.</p>
+          <div class="metrics">
+            <div class="metric"><b>End-to-end</b><span>content</span></div>
+            <div class="metric"><b>Ads live</b><span>with organic</span></div>
+            <div class="metric"><b>SOP library</b><span>built</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services" class="sec services">
+  <div class="field s" style="width:560px;height:560px;top:10%;right:-200px"></div>
+  <div class="field g" style="width:460px;height:460px;bottom:0;left:20%"></div>
+  <div class="wrap">
+    <div class="services-head">
+      <div>
+        <p class="eyebrow reveal">Services</p>
+        <h2 class="h2 reveal d1">What I offer <em>growing brands.</em></h2>
+        <p class="lead reveal d2">Remote-first, async-friendly, with enterprise-level reporting.</p>
+      </div>
+      <a href="https://tally.so/r/7RggaR" class="link reveal d2">Ask for full pricing →</a>
+    </div>
+
+    <div class="services-grid">
+      <div class="service glass glass-light reveal d1">
+        <div class="service-top"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span></div>
+        <h3>Social Media Management</h3>
+        <p>Instagram, TikTok or Facebook, run end to end with useful monthly reports.</p>
+        <div class="service-price">From <b>$800/mo</b></div>
+      </div>
+      <div class="service glass glass-light reveal d2">
+        <div class="service-top"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span></div>
+        <h3>Paid Social Advertising</h3>
+        <p>Meta &amp; TikTok campaigns, audiences, creative briefs and weekly tracking.</p>
+        <div class="service-price">From <b>$700/mo</b> + ad spend</div>
+      </div>
+      <div class="service glass glass-light reveal d3">
+        <div class="service-top"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1"/><circle cx="17" cy="20.5" r="1"/></svg></span></div>
+        <h3>Ecommerce Growth Strategy</h3>
+        <p>Campaign plans, storefront audits and listing direction for your store.</p>
+        <div class="service-price">From <b>$900/mo</b></div>
+      </div>
+      <div class="service glass glass-light reveal d1">
+        <div class="service-top"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3"/></svg></span></div>
+        <h3>UGC Scripts &amp; Creative Direction</h3>
+        <p>Hooks, scripts and storyboards written to perform.</p>
+        <div class="service-price">From <b>$120/video</b></div>
+      </div>
+      <div class="service glass glass-light reveal d2">
+        <div class="service-top"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span></div>
+        <h3>Brand &amp; Marketing Audit</h3>
+        <p>A prioritised action plan you can use even without hiring me.</p>
+        <div class="service-price">From <b>$350</b> one-time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ══ -->
+<section id="experience" class="dark">
+  <div class="aurora" aria-hidden="true"><i style="width:560px;height:560px;left:-160px;top:-120px;background:radial-gradient(circle,rgba(143,175,150,.4),transparent 65%)"></i><i style="width:520px;height:520px;right:-140px;bottom:-200px;background:radial-gradient(circle,rgba(201,168,76,.35),transparent 65%)"></i></div>
+  <div class="sec">
+    <div class="wrap">
+      <p class="eyebrow reveal">Experience</p>
+      <h2 class="h2 reveal d1">Where I've worked <em>and what I built.</em></h2>
+      <div class="timeline">
+        <div class="timeline-item glass reveal">
+          <div><p class="tl-date">Most recent</p><p class="tl-company">Premium Beauty Clinic &amp; Brow Studio</p><p class="tl-type">Local · Beauty &amp; wellness</p></div>
+          <div><p class="tl-role">Social Media Manager · Virtual Assistant</p><ul class="tl-bullets"><li>Built content strategy, content calendar, and end-to-end content production from scratch</li><li>Monitored performance and industry trends to keep content relevant and effective</li><li>Created SOPs, inquiry templates, and set up ad campaigns</li></ul></div>
+        </div>
+        <div class="timeline-item glass reveal">
+          <div><p class="tl-date">Previous</p><p class="tl-company">Leading E-commerce Enabler &amp; Marketing Agency</p><p class="tl-type">Ecommerce · Lifestyle &amp; fashion</p></div>
+          <div><p class="tl-role">Client Success Manager</p><ul class="tl-bullets"><li>Managed commercial growth of lifestyle and fashion brands across all local e-commerce platforms</li><li>Led the buying of retail collections per season</li><li>Developed marketing strategies for major campaigns</li></ul></div>
+        </div>
+        <div class="timeline-item glass reveal">
+          <div><p class="tl-date">Previous</p><p class="tl-company">High-end International Wedding Invitation Business</p><p class="tl-type">International · Luxury events</p></div>
+          <div><p class="tl-role">Social Media Manager · Virtual Assistant</p><ul class="tl-bullets"><li>Led content planning, video editing, graphic design, and social media page management</li><li>Handled inquiries, admin tasks, and Shopify website management</li></ul></div>
+        </div>
+        <div class="timeline-item glass flag reveal">
+          <div><p class="tl-date">★ Flagship role</p><p class="tl-company">One of the Top E-commerce Platforms in Southeast Asia</p><p class="tl-type">Enterprise · Regional platform</p></div>
+          <div><p class="tl-role">Key Account Manager · Senior Analyst</p><ul class="tl-bullets"><li>Grew key FMCG brands on the platform and drove platform share vs. competitor platforms</li><li>Led planning and execution of platform-wide and brand-led campaigns</li><li>Negotiated year-long brand commitments to packages and campaign investments</li><li>Conducted data analysis for Joint Business Planning and business reviews</li></ul></div>
+        </div>
+        <div class="timeline-item glass reveal">
+          <div><p class="tl-date">Previous</p><p class="tl-company">Leading Retail &amp; Consumer Goods Company</p><p class="tl-type">Retail · E-commerce operations</p></div>
+          <div><p class="tl-role">Account Executive</p><ul class="tl-bullets"><li>Managed all store operations on e-commerce platforms</li><li>Conducted sales forecasting and monthly operation plans</li><li>Collaborated with brands for exclusive campaigns and product launches</li></ul></div>
+        </div>
+        <div class="timeline-item glass reveal">
+          <div><p class="tl-date">Earlier</p><p class="tl-company">Leading E-commerce Enabler &amp; Service Provider in SE Asia</p><p class="tl-type">Regional · E-commerce growth</p></div>
+          <div><p class="tl-role">Account Executive</p><ul class="tl-bullets"><li>Drove strategic online growth of retail brand clients and maintained top rankings during campaigns</li><li>Created in-depth brand performance reports and strategy to reach GMV targets</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESS ══ -->
+<section class="sec" style="overflow:hidden">
+  <div class="field g" style="width:520px;height:520px;top:20%;left:-180px"></div>
+  <div class="field s" style="width:520px;height:520px;bottom:-100px;right:-120px"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">How I Work</p>
+    <h2 class="h2 reveal d1">What working with me <em>actually looks like.</em></h2>
+    <p class="lead reveal d2">The same structured approach I used managing global brand accounts — for every client, any package size.</p>
+    <div class="process-steps">
+      <div class="step-line"></div>
+      <div class="step glass glass-light reveal d1"><span class="step-num">1</span><h4>Deep brand intake</h4><p>Your product, customer, competitors and goals — documented before anything is made.</p></div>
+      <div class="step glass glass-light reveal d2"><span class="step-num">2</span><h4>Strategy first</h4><p>Content pillars, cadence and platform direction agreed in writing.</p></div>
+      <div class="step glass glass-light reveal d3"><span class="step-num">3</span><h4>Research-backed content</h4><p>Built on how your audience actually behaves and buys — not just trends.</p></div>
+      <div class="step glass glass-light reveal d4"><span class="step-num">4</span><h4>Report &amp; improve</h4><p>Monthly check-ins with plain-English insights and clear next steps.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact" class="contact">
+  <div class="aurora" aria-hidden="true"><i style="width:700px;height:700px;left:50%;top:40%;margin-left:-350px;background:radial-gradient(circle,rgba(240,228,192,.28),transparent 60%)"></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="sec">
+    <div class="wrap">
+      <svg class="logo-jar reveal" aria-hidden="true"><use href="#logo-jar"/></svg>
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="h2 reveal d1">Let's talk about what <em>your brand needs.</em></h2>
+      <p class="lead reveal d2">I keep my roster small so every brand gets real attention. If you're a DTC, ecommerce or lifestyle brand that wants a strategic partner, I'd love to hear from you.</p>
+      <div class="contact-links reveal d3">
+        <a href="https://tally.so/r/7RggaR" class="btn btn-gold">Get in touch <span class="arrow">→</span></a>
+        <a href="https://tally.so/r/7RggaR" class="btn btn-glass glass">Request pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <!-- EDIT: Update year -->
+    <span>© 2025 ONJ Marketing · Brand Growth Consultant</span>
+    <span><a href="#about">About</a> · <a href="#work">Work</a> · <a href="#services">Services</a> · <a href="#services">Pricing</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
+      cio.unobserve(el);
+      if (reduce) return;
+      const t0 = performance.now();
+      const step = (t) => { const p = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  const shell = document.getElementById('navShell'), btn = document.getElementById('menuBtn');
+  const onScroll = () => shell.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', shell.classList.toggle('open')));
+  document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => { shell.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }));
+
+  if (matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest('.glass'); if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+})();
+</script>
+</body>
+</html>
